@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F172A">
+<title>Jon Widdifield | First 72-Hour Listing Launch Diagnostic</title>
+<style>
+:root {
+  --navy: #0F172A;
+  --navy-soft: #1E293B;
+  --gold: #C5A46D;
+  --cream: #F7F5EF;
+  --white: #FFFFFF;
+  --ink: #202938;
+  --muted: #737B86;
+  --line: #E8E4DB;
+  --green: #557765;
+  --red: #A65F56;
+  --shadow: 0 18px 50px rgba(15,23,42,.07);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+.page {
+  width: min(100% - 32px, 820px);
+  margin: 0 auto;
+  padding: 34px 0 70px;
+}
+.topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.brand span { color: var(--gold); }
+.topnote {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.hero { padding: 58px 0 34px; }
+.eyebrow {
+  color: #92784D;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+h1 {
+  max-width: 680px;
+  margin: 14px 0 18px;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 7vw, 57px);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+}
+.intro {
+  max-width: 650px;
+  margin: 0;
+  color: #626B77;
+  font-size: 16px;
+}
+.hero-rule {
+  width: 54px;
+  height: 2px;
+  margin-top: 28px;
+  background: var(--gold);
+}
+.card {
+  margin-top: 22px;
+  padding: 30px;
+  border: 1px solid rgba(15,23,42,.06);
+  border-radius: 5px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.section-heading {
+  margin: 0 0 7px;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+.section-copy {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.field {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  align-items: center;
+  gap: 18px;
+  padding: 17px 0;
+  border-top: 1px solid var(--line);
+}
+.field:first-of-type { border-top: 0; }
+.field-title {
+  display: block;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 650;
+}
+.field-sub {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+input[type="number"] {
+  width: 100%;
+  min-height: 47px;
+  padding: 10px 13px;
+  border: 1px solid #DCD8CF;
+  border-radius: 3px;
+  outline: none;
+  background: #FDFCF9;
+  color: var(--navy);
+  font: inherit;
+  font-size: 16px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+input[type="number"]:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(197,164,109,.13);
+}
+.button {
+  display: inline-flex;
+  width: 100%;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--navy);
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  transition: background .2s ease, transform .2s ease;
+}
+.button:hover { background: #26354D; }
+.button:active { transform: translateY(1px); }
+.button.secondary {
+  min-height: 46px;
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--navy);
+}
+.button.secondary:hover { background: #F8F6F1; }
+.notice {
+  display: none;
+  margin-top: 15px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--red);
+  background: #FBF4F2;
+  color: #784B45;
+  font-size: 13px;
+}
+.notice.show { display: block; }
+.result {
+  display: none;
+  margin-top: 22px;
+  padding: 28px;
+  border: 1px solid #E4D9C5;
+  border-top: 3px solid var(--gold);
+  border-radius: 4px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 18px;
+}
+.result.show {
+  display: block;
+  animation: appear .45s ease both;
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.result-kicker {
+  color: #92784D;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.result h2 {
+  margin: 8px 0 20px;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 29px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.result-block {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.result-block h3 {
+  margin: 0 0 10px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .04em;
+}
+.weakest-name {
+  margin: 0 0 10px;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.metric {
+  padding: 14px;
+  background: #F8F6F1;
+}
+.metric-label {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.metric-value {
+  display: block;
+  margin-top: 3px;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 27px;
+  font-variant-numeric: tabular-nums;
+}
+.explanation, .next-step {
+  margin: 0;
+  color: #596372;
+  font-size: 14px;
+}
+.next-step {
+  padding: 15px 17px;
+  border-left: 2px solid var(--gold);
+  background: #FAF8F3;
+}
+.rate-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.rate-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  color: #626B77;
+  font-size: 12px;
+}
+.rate-row strong {
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+.caveat {
+  margin: 15px 0 0;
+  color: #7A818A;
+  font-size: 11px;
+}
+.actions { margin-top: 20px; }
+.action-note {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+.privacy {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.55);
+}
+.privacy-title {
+  margin: 0 0 5px;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.privacy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+.footer {
+  padding-top: 28px;
+  color: #8B9098;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+@media (max-width: 560px) {
+  .page { width: min(100% - 22px, 820px); padding-top: 20px; }
+  .hero { padding: 42px 0 22px; }
+  .topnote { font-size: 9px; }
+  .card, .result { padding: 21px 17px; }
+  .field { grid-template-columns: 1fr 104px; gap: 10px; }
+  .field-title { font-size: 12px; }
+  .field-sub { font-size: 11px; }
+  input[type="number"] { min-height: 45px; padding: 8px; }
+  .result h2 { font-size: 26px; }
+  .metrics { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="topline">
+    <div class="brand">SHARD <span>MEDIA</span></div>
+    <div class="topnote">A private business diagnostic</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Listing Operations · Charlotte Market</div>
+    <h1>The First 72-Hour Listing Launch Diagnostic</h1>
+    <p class="intro">
+      A focused review of the steps between scheduling a listing and
+      achieving its pre-agreed showing target during the first 72 hours
+      on the market.
+    </p>
+    <div class="hero-rule"></div>
+  </section>
+
+  <section class="card" aria-labelledby="input-heading">
+    <h2 class="section-heading" id="input-heading">Review Your Listing Launch Process</h2>
+    <p class="section-copy">
+      Enter counts from the same listing group and reporting period.
+      Count each property once at each stage.
+    </p>
+
+    <div class="field">
+      <label for="s1">
+        <span class="field-title">1. Listings Scheduled for Launch</span>
+        <span class="field-sub">Listings assigned an intended go-live date.</span>
+      </label>
+      <input id="s1" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+    </div>
+
+    <div class="field">
+      <label for="s2">
+        <span class="field-title">2. Launch Plans Confirmed</span>
+        <span class="field-sub">Pricing, media, listing details, access and task ownership confirmed.</span>
+      </label>
+      <input id="s2" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+    </div>
+
+    <div class="field">
+      <label for="s3">
+        <span class="field-title">3. Listings Fully Ready Before Go-Live</span>
+        <span class="field-sub">Required launch items completed before publication.</span>
+      </label>
+      <input id="s3" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+    </div>
+
+    <div class="field">
+      <label for="s4">
+        <span class="field-title">4. Listings Published on Schedule</span>
+        <span class="field-sub">Listings went live on the agreed date.</span>
+      </label>
+      <input id="s4" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+    </div>
+
+    <div class="field">
+      <label for="s5">
+        <span class="field-title">5. First 72-Hour Showing Target Achieved</span>
+        <span class="field-sub">Only count listings that had a showing target agreed in advance.</span>
+      </label>
+      <input id="s5" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+    </div>
+
+    <button class="button" id="revealButton" type="button">
+      Reveal My Launch Gap
+    </button>
+    <div class="notice" id="notice" role="alert" aria-live="polite"></div>
+
+    <!-- The result card appears immediately below the button. -->
+    <section class="result" id="resultCard" aria-live="polite" aria-labelledby="resultTitle">
+      <div class="result-kicker">Your diagnostic result</div>
+      <h2 id="resultTitle">The weakest transition</h2>
+
+      <div class="result-block">
+        <h3>01 / Weakest Transition</h3>
+        <p class="weakest-name" id="weakestName">—</p>
+        <div class="metrics">
+          <div class="metric">
+            <span class="metric-label">Conversion rate</span>
+            <span class="metric-value" id="weakestRate">—</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Drop-off count</span>
+            <span class="metric-value" id="weakestDrop">—</span>
+          </div>
+        </div>
+        <div class="rate-list" id="rateList"></div>
+        <p class="caveat" id="largestDropNote"></p>
+      </div>
+
+      <div class="result-block">
+        <h3>02 / What This Means in Practice</h3>
+        <p class="explanation" id="meaningText"></p>
+      </div>
+
+      <div class="result-block">
+        <h3>03 / A Calm Next Step</h3>
+        <p class="next-step">
+          If you'd like a second set of eyes on how this stage operates
+          in your workflow, reply to my email with your cohort numbers
+          or a quick note — no obligation.
+        </p>
+      </div>
+
+      <div class="actions">
+        <button class="button" id="emailButton" type="button">
+          Email My Diagnostic Results
+        </button>
+        <button class="button secondary" id="copyButton" type="button">
+          Copy Result Summary
+        </button>
+        <p class="action-note">
+          Your email app will open with the results prepared. Review and
+          press Send when ready.
+        </p>
+      </div>
+    </section>
+  </section>
+
+  <aside class="privacy">
+    <p class="privacy-title">Privacy &amp; Calculation Notes</p>
+    <p>
+      This diagnostic runs locally in your browser. The numbers you enter
+      are not uploaded, transmitted or stored by this page. No client names,
+      property addresses or other personal details are required.
+      Use one consistent listing cohort and reporting period. A zero at
+      the start of a transition means its conversion rate cannot be
+      calculated. Later-stage counts cannot exceed earlier-stage counts.
+    </p>
+  </aside>
+
+  <footer class="footer">
+    Shard Media · Revenue Operations
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const stages = [
+    {
+      id: "s1",
+      label: "Listings Scheduled for Launch",
+      transition: "Scheduled → Plans Confirmed",
+      meaning:
+        "Some scheduled listings may not yet have a fully confirmed launch plan. Review when pricing, media, listing details, showing access and task ownership are agreed."
+    },
+    {
+      id: "s2",
+      label: "Launch Plans Confirmed",
+      transition: "Plans Confirmed → Fully Ready",
+      meaning:
+        "A confirmed plan does not always mean every launch item is complete. Check whether photography, property details, pricing decisions, access instructions and assigned tasks are finished before go-live."
+    },
+    {
+      id: "s3",
+      label: "Listings Fully Ready Before Go-Live",
+      transition: "Fully Ready → Published on Schedule",
+      meaning:
+        "Listings may be ready but still miss the intended publication date. Review handoffs, final approvals and the timing of the steps between readiness and going live."
+    },
+    {
+      id: "s4",
+      label: "Listings Published on Schedule",
+      transition: "Published → 72-Hour Target Achieved",
+      meaning:
+        "Publishing on time does not by itself establish that the first-72-hour showing target was met. Review whether the target was realistic for each property and consider price, condition, location, access, seasonality and buyer demand alongside launch execution."
+    }
+  ];
+
+  const inputs = stages.map(stage => document.getElementById(stage.id));
+  inputs.push(document.getElementById("s5"));
+
+  const revealButton = document.getElementById("revealButton");
+  const notice = document.getElementById("notice");
+  const resultCard = document.getElementById("resultCard");
+
+  let latestSummary = "";
+
+  function showNotice(message) {
+    notice.textContent = message;
+    notice.classList.add("show");
+    resultCard.classList.remove("show");
+  }
+
+  function clearNotice() {
+    notice.textContent = "";
+    notice.classList.remove("show");
+  }
+
+  function readValues() {
+    const values = inputs.map(input => {
+      const raw = input.value.trim();
+      if (raw === "") return null;
+      const number = Number(raw);
+      if (!Number.isFinite(number) || !Number.isInteger(number) || number < 0) {
+        return NaN;
+      }
+      return number;
+    });
+
+    if (values.some(value => value === null)) {
+      showNotice("Please enter a whole number for each stage. Use 0 where no listings progressed.");
+      return null;
+    }
+
+    if (values.some(value => Number.isNaN(value))) {
+      showNotice("Please use non-negative whole numbers only. Decimals and negative values cannot be used.");
+      return null;
+    }
+
+    for (let i = 1; i < values.length; i++) {
+      if (values[i] > values[i - 1]) {
+        showNotice(
+          "Please check Stage " + (i + 1) + ". Its count cannot be greater than the previous stage. All figures must describe the same listing cohort."
+        );
+        return null;
+      }
+    }
+
+    if (values[0] === 0) {
+      showNotice(
+        "The starting count is zero, so no transition rate can be calculated. Enter a reporting cohort with at least one scheduled listing."
+      );
+      return null;
+    }
+
+    if (values.every(value => value === 0)) {
+      showNotice("There are no listings in this cohort to assess. Enter the counts for a reporting period.");
+      return null;
+    }
+
+    return values;
+  }
+
+  function pct(numerator, denominator) {
+    if (denominator === 0) return null;
+    return (numerator / denominator) * 100;
+  }
+
+  function fmtPct(value) {
+    return value === null ? "N/A" : value.toFixed(1) + "%";
+  }
+
+  function buildSummary(values, transitions, weakest, largestDrop) {
+    const lines = [
+      "SHARD MEDIA | FIRST 72-HOUR LISTING LAUNCH DIAGNOSTIC",
+      "",
+      "Listing cohort counts:",
+      "1. Listings Scheduled for Launch: " + values[0],
+      "2. Launch Plans Confirmed: " + values[1],
+      "3. Fully Ready Before Go-Live: " + values[2],
+      "4. Published on Schedule: " + values[3],
+      "5. First 72-Hour Showing Target Achieved: " + values[4],
+      "",
+      "Transition results:"
+    ];
+
+    transitions.forEach((item, index) => {
+      lines.push(
+        (index + 1) + ". " + item.label +
+        " | Conversion: " + fmtPct(item.rate) +
+        " | Drop-off: " + item.drop
+      );
+    });
+
+    lines.push("");
+    lines.push("Weakest transition: " + weakest.label);
+    lines.push("Conversion rate: " + fmtPct(weakest.rate));
+    lines.push("Drop-off count: " + weakest.drop);
+    lines.push("Largest numerical drop-off: " + largestDrop.label + " (" + largestDrop.drop + ")");
+    lines.push("");
+    lines.push("Note: These are initial screening indicators, not proof of lost listings, lost commissions or the cause of a result. Property-level factors and market conditions also affect showing activity.");
+    lines.push("All calculations were performed locally in the browser.");
+
+    return lines.join("\n");
+  }
+
+  function render(values) {
+    const transitions = stages.map((stage, index) => {
+      const rate = pct(values[index + 1], values[index]);
+      return {
+        label: stage.transition,
+        meaning: stage.meaning,
+        rate: rate,
+        drop: values[index] - values[index + 1]
+      };
+    });
+
+    const calculable = transitions
+      .map((item, index) => ({ ...item, index }))
+      .filter(item => item.rate !== null);
+
+    if (calculable.length === 0) {
+      showNotice("No transition rate can be calculated because the starting count for each available transition is zero.");
+      return;
+    }
+
+    const weakest = calculable.reduce((lowest, current) =>
+      current.rate < lowest.rate ? current : lowest
+    );
+
+    const largestDrop = calculable.reduce((largest, current) =>
+      current.drop > largest.drop ? current : largest
+    );
+
+    document.getElementById("weakestName").textContent = weakest.label;
+    document.getElementById("weakestRate").textContent = fmtPct(weakest.rate);
+    document.getElementById("weakestDrop").textContent = weakest.drop.toLocaleString();
+
+    document.getElementById("meaningText").textContent = weakest.meaning;
+
+    const rateList = document.getElementById("rateList");
+    rateList.replaceChildren();
+
+    transitions.forEach((item, index) => {
+      const row = document.createElement("div");
+      row.className = "rate-row";
+
+      const label = document.createElement("span");
+      label.textContent = item.label;
+
+      const value = document.createElement("strong");
+      value.textContent = fmtPct(item.rate) + " · " + item.drop + " drop-off";
+
+      row.append(label, value);
+      rateList.appendChild(row);
+    });
+
+    document.getElementById("largestDropNote").textContent =
+      "Largest numerical drop-off: " + largestDrop.label +
+      " (" + largestDrop.drop + " listings). The lowest conversion rate and the largest number of listings dropping off may occur at different stages.";
+
+    latestSummary = buildSummary(values, transitions, weakest, largestDrop);
+
+    clearNotice();
+    resultCard.classList.add("show");
+
+    // Wait for the result card to render, then bring it into view on mobile.
+    requestAnimationFrame(() => {
+      resultCard.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "start"
+      });
+    });
+  }
+
+  revealButton.addEventListener("click", function () {
+    const values = readValues();
+    if (values) render(values);
+  });
+
+  document.getElementById("emailButton").addEventListener("click", function () {
+    if (!latestSummary) return;
+
+    const subject = "First 72-Hour Listing Launch Diagnostic Results";
+    const body =
+      "Hi Shard Media,\n\nHere are the results from the First 72-Hour Listing Launch Diagnostic:\n\n" +
+      latestSummary +
+      "\n\nI'd be open to a second review of this process.";
+
+    const mailto =
+      "mailto:shahla@shardmediaagency.com" +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+
+    window.location.href = mailto;
+  });
+
+  document.getElementById("copyButton").addEventListener("click", async function () {
+    if (!latestSummary) return;
+
+    const button = this;
+    try {
+      await navigator.clipboard.writeText(latestSummary);
+      button.textContent = "Summary Copied";
+      setTimeout(() => {
+        button.textContent = "Copy Result Summary";
+      }, 2200);
+    } catch (error) {
+      const temporary = document.createElement("textarea");
+      temporary.value = latestSummary;
+      temporary.style.position = "fixed";
+      temporary.style.opacity = "0";
+      document.body.appendChild(temporary);
+      temporary.select();
+      try {
+        document.execCommand("copy");
+        button.textContent = "Summary Copied";
+      } catch (copyError) {
+        button.textContent = "Please Select and Copy Manually";
+      }
+      temporary.remove();
+      setTimeout(() => {
+        button.textContent = "Copy Result Summary";
+      }, 2500);
+    }
+  });
+})();
+</script>
+</body>
+</html>
